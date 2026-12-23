@@ -1,0 +1,33 @@
+name: Skill Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run unit tests
+        run: PYTHONDONTWRITEBYTECODE=1 python3 tests/unit/test_team_scripts.py -v
+
+      - name: Run black-box audit suite
+        run: PYTHONDONTWRITEBYTECODE=1 python3 tests/audit.py -v
+
+      - name: Run prompt and JS snippet checks
+        run: PYTHONDONTWRITEBYTECODE=1 python3 tests/prompts/test_prompts.py -v
+
+      - name: Run atomic switcher safety tests
+        run: PYTHONDONTWRITEBYTECODE=1 python3 tests/test_switch.py -v

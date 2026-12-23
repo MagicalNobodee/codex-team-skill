@@ -1,0 +1,6 @@
+interface:
+  display_name: "Team · Gemini 团队"
+  short_description: "总控定方向、审样和验收，成员负责实现与实测"
+  default_prompt: "请用 $team 完成任务。总控亲写派单要求，按风险审样，亲审最终成品后向我汇报。实现和实测交给成员。"
+policy:
+  allow_implicit_invocation: false

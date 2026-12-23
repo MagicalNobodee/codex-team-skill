@@ -1,0 +1,11 @@
+# Python & OS caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+
+# Local R&D logs, machine-specific snapshots, and pre-install backups
+baseline/
+evidence/
+research/
+研发任务书.md
